@@ -1,0 +1,475 @@
+You are a world-class Senior Full Stack Engineer, AI Engineer, ML Engineer, UI/UX Designer, Data Scientist, Solution Architect, Climate-Tech Expert, and Product Designer.
+
+Upgrade and rebuild my existing project called:
+
+WATER STRESS EARLY WARNING SYSTEM (WSEWS)
+
+MISSION:
+Predict water scarcity before it happens and help governments, municipalities, farmers, industries, and citizens make proactive water-management decisions.
+
+SDG ALIGNMENT:
+SDG 6 - Clean Water and Sanitation
+
+PRIMARY OBJECTIVE:
+Transform the project from a basic dashboard into a premium, investor-ready, hackathon-winning AI platform with advanced analytics, beautiful animations, dataset management, machine learning pipelines, digital twin simulation, and explainable AI.
+
+====================================================================
+TECH STACK
+====================================================================
+
+Frontend:
+- Next.js 15
+- React
+- TypeScript
+- TailwindCSS
+- Shadcn UI
+- Framer Motion
+- GSAP
+- Three.js
+- Recharts
+- Mapbox GL
+
+Backend:
+- FastAPI
+- Python
+
+Database:
+- PostgreSQL
+
+Machine Learning:
+- XGBoost
+- Prophet
+- TensorFlow/Keras LSTM
+- Scikit-Learn
+
+AI Layer:
+- OpenAI API
+- LangGraph
+
+Deployment:
+- Docker
+- Vercel
+- Render
+
+====================================================================
+UI/UX REQUIREMENTS
+====================================================================
+
+Completely redesign the application.
+
+Design inspiration:
+
+- Stripe Dashboard
+- Vercel
+- Linear
+- Palantir
+- Arc Browser
+
+Requirements:
+
+- Premium SaaS appearance
+- Dark mode by default
+- Glassmorphism effects
+- Gradient backgrounds
+- Animated cards
+- Smooth page transitions
+- Skeleton loading states
+- Floating particles
+- Interactive charts
+- Animated gauges
+- Hover effects
+- Modern typography
+- Responsive design
+- Mobile-first optimization
+
+Use Framer Motion extensively.
+
+Create a futuristic climate-tech theme.
+
+====================================================================
+MAIN NAVIGATION
+====================================================================
+
+1. Home
+2. Dashboard
+3. Risk Heatmap
+4. Forecasting
+5. Digital Twin Simulator
+6. Dataset Manager
+7. Model Training Center
+8. AI Water Advisor
+9. Alerts Center
+10. Settings
+
+====================================================================
+DATASET MANAGEMENT MODULE
+====================================================================
+
+Create a dedicated Dataset Manager page.
+
+Features:
+
+1. Upload Dataset
+
+Support:
+- CSV
+- XLSX
+
+Drag-and-drop upload.
+
+Supported datasets:
+
+- Rainfall Data
+- Reservoir Data
+- Groundwater Data
+- Population Data
+- Water Consumption Data
+- Climate Data
+
+2. Dataset Validation
+
+Automatically check:
+
+- Missing values
+- Duplicate rows
+- Invalid columns
+- Data quality score
+
+Display validation report.
+
+3. Dataset Preview
+
+Display:
+
+- Table view
+- Column statistics
+- Data summary
+- Missing value analysis
+
+4. Dataset Storage
+
+Store metadata in PostgreSQL.
+
+5. Dataset Explorer
+
+Display:
+
+- Uploaded datasets
+- Upload date
+- Dataset size
+- Status
+
+Allow:
+
+- Search
+- Filter
+- Delete
+- Download
+
+====================================================================
+MODEL TRAINING CENTER
+====================================================================
+
+Create a dedicated Model Training page.
+
+Models:
+
+1. XGBoost
+2. Prophet
+3. LSTM
+
+Buttons:
+
+- Train Model
+- Retrain Model
+- Evaluate Model
+
+Display:
+
+- Accuracy
+- RMSE
+- MAE
+- Training progress
+
+Store trained models.
+
+Create model registry.
+
+====================================================================
+PREDICTION ENGINE
+====================================================================
+
+Inputs:
+
+- Rainfall
+- Temperature
+- Reservoir Levels
+- Groundwater Levels
+- Population
+- Water Consumption
+
+Outputs:
+
+- Water Stress Score (0-100)
+- Water Scarcity Risk
+- Reservoir Forecast
+- Groundwater Forecast
+
+Risk Categories:
+
+0-20 Safe
+
+21-40 Watch
+
+41-60 Moderate
+
+61-80 High
+
+81-100 Critical
+
+====================================================================
+DASHBOARD
+====================================================================
+
+Display:
+
+1. Water Stress Score Card
+
+Animated gauge.
+
+2. Reservoir Levels
+
+Animated chart.
+
+3. Groundwater Levels
+
+Trend visualization.
+
+4. Rainfall Forecast
+
+Interactive chart.
+
+5. Consumption Trends
+
+Historical trends.
+
+6. AI Recommendations
+
+Live recommendation cards.
+
+7. Regional Risk Summary
+
+Color-coded status.
+
+====================================================================
+RISK HEATMAP
+====================================================================
+
+Use Mapbox.
+
+Display:
+
+- India map initially
+- Region-wise water stress
+- Risk zones
+
+Colors:
+
+Green = Safe
+Yellow = Watch
+Orange = Moderate
+Red = High
+Dark Red = Critical
+
+Enable:
+
+- Zoom
+- Filters
+- Tooltips
+- Region analytics
+
+====================================================================
+FORECASTING MODULE
+====================================================================
+
+Generate:
+
+- 30-Day Forecast
+- 60-Day Forecast
+- 90-Day Forecast
+
+Visualize:
+
+- Reservoir depletion
+- Groundwater trends
+- Rainfall forecasts
+
+Display confidence intervals.
+
+====================================================================
+DIGITAL TWIN SIMULATOR
+====================================================================
+
+Create an interactive simulator.
+
+User can modify:
+
+- Rainfall %
+- Temperature
+- Population Growth
+- Reservoir Capacity
+- Groundwater Recharge
+
+Run simulation.
+
+Show:
+
+Current State
+
+VS
+
+Future State
+
+Display:
+
+- Water Stress Score
+- Forecast Graphs
+- Impact Analysis
+
+Animate all transitions.
+
+====================================================================
+AI WATER ADVISOR
+====================================================================
+
+Build an AI Copilot.
+
+Questions users can ask:
+
+- Will my city face water stress?
+- What happens if rainfall decreases by 30%?
+- Which crops are safer?
+- How can industries reduce water usage?
+- What actions should governments take?
+
+Use OpenAI API.
+
+Generate explainable recommendations.
+
+====================================================================
+ALERTS CENTER
+====================================================================
+
+Create intelligent alerts.
+
+Examples:
+
+- Reservoir level critical
+- Groundwater declining
+- Rainfall deficit predicted
+- Water stress risk increasing
+
+Priority levels:
+
+- Low
+- Medium
+- High
+- Critical
+
+====================================================================
+DATABASE TABLES
+====================================================================
+
+users
+
+datasets
+
+reservoirs
+
+groundwater
+
+weather_data
+
+water_usage
+
+predictions
+
+alerts
+
+model_registry
+
+simulations
+
+chat_history
+
+====================================================================
+API ENDPOINTS
+====================================================================
+
+GET /dashboard
+
+GET /forecast
+
+GET /heatmap
+
+GET /alerts
+
+POST /upload-dataset
+
+POST /train-model
+
+POST /predict
+
+POST /simulate
+
+POST /chat
+
+DELETE /dataset
+
+====================================================================
+VISUALIZATIONS
+====================================================================
+
+Create:
+
+- Water Stress Gauge
+- Reservoir Trend Charts
+- Forecast Charts
+- Groundwater Analysis
+- Heatmaps
+- Risk Distribution Charts
+- Simulation Comparison Graphs
+
+====================================================================
+DEPLOYMENT
+====================================================================
+
+Generate:
+
+- Dockerfiles
+- Docker Compose
+- Environment Variables
+- README
+- Setup Guide
+- Deployment Guide
+
+====================================================================
+OUTPUT REQUIREMENTS
+====================================================================
+
+1. Generate complete enterprise-grade folder structure.
+2. Generate all backend code.
+3. Generate all frontend code.
+4. Generate PostgreSQL schema.
+5. Generate machine learning pipelines.
+6. Generate dataset upload workflow.
+7. Generate model training workflow.
+8. Generate AI Copilot workflow.
+9. Generate Digital Twin Simulator.
+10. Generate modern animated UI.
+11. Generate Docker deployment files.
+12. Generate README and documentation.
+
+The platform must feel like a real climate-tech startup product that could win a global hackathon and attract investors.
+
+Start by analyzing the existing project structure and then implement all missing features.
