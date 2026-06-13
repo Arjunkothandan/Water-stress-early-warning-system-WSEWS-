@@ -1,0 +1,139 @@
+You are a senior AI engineer, ML engineer, data scientist, solution architect, and full-stack developer.
+
+Build a production-ready web platform called:
+
+WATER STRESS EARLY WARNING SYSTEM (WSEWS)
+
+MISSION:
+Predict water scarcity before it happens and help governments, farmers, industries, and citizens make proactive decisions.
+
+SDG ALIGNMENT:
+SDG 6 - Clean Water and Sanitation
+
+TECH STACK:
+
+Frontend:
+- Next.js 15
+- React
+- TypeScript
+- TailwindCSS
+- Shadcn UI
+- Recharts
+- Mapbox
+
+Backend:
+- FastAPI
+- Python
+
+Database:
+- PostgreSQL
+
+Machine Learning:
+- XGBoost
+- Prophet
+- LSTM
+
+FEATURES:
+
+1. Dashboard
+
+Display:
+- Water Stress Score
+- Reservoir Levels
+- Groundwater Levels
+- Rainfall Trends
+- Consumption Trends
+
+2. Prediction Engine
+
+Input:
+- Rainfall
+- Temperature
+- Reservoir Levels
+- Groundwater Levels
+- Population
+- Water Consumption
+
+Output:
+- Water Stress Score (0-100)
+- Risk Category
+
+3. Reservoir Forecasting
+
+Predict:
+- 30 Day Level
+- 60 Day Level
+- 90 Day Level
+
+4. Risk Heatmap
+
+Display regions:
+- Safe
+- Watch
+- Moderate
+- High
+- Critical
+
+5. AI Recommendation Engine
+
+Generate recommendations for:
+- Governments
+- Farmers
+- Industries
+- Citizens
+
+6. Digital Twin Simulator
+
+Allow users to simulate:
+
+- Rainfall decrease
+- Population increase
+- Reservoir expansion
+
+and predict future impact.
+
+7. Database Design
+
+Create tables:
+
+users
+reservoirs
+water_usage
+weather_data
+predictions
+alerts
+
+8. APIs
+
+GET /dashboard
+
+GET /forecast
+
+POST /simulate
+
+GET /alerts
+
+GET /heatmap
+
+9. Visualizations
+
+Create:
+- Reservoir trend charts
+- Water stress charts
+- Risk maps
+- Forecast graphs
+
+10. Deployment
+
+Generate:
+- Docker setup
+- README
+- Environment variables
+- Installation guide
+
+Generate the complete folder structure first.
+Then generate backend.
+Then frontend.
+Then machine learning models.
+Then deployment files.
+Use enterprise-level architecture and clean code.

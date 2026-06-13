@@ -1,22 +1,36 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Water Stress Early Warning System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: dashboard
+    description: Dashboard overview
+  - name: reservoirs
+    description: Reservoir data
+  - name: forecast
+    description: Water level forecasting
+  - name: heatmap
+    description: Regional risk heatmap
+  - name: alerts
+    description: Water stress alerts
+  - name: predictions
+    description: Stress prediction engine
+  - name: recommendations
+    description: AI recommendations
+  - name: simulator
+    description: Digital twin simulator
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +38,688 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get dashboard overview metrics
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /reservoirs:
+    get:
+      operationId: listReservoirs
+      tags: [reservoirs]
+      summary: List all reservoirs with current levels
+      responses:
+        "200":
+          description: List of reservoirs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Reservoir"
+
+  /reservoirs/{id}:
+    get:
+      operationId: getReservoir
+      tags: [reservoirs]
+      summary: Get a single reservoir with history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Reservoir detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReservoirDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /forecast:
+    get:
+      operationId: getForecast
+      tags: [forecast]
+      summary: Get 30/60/90 day reservoir level forecasts
+      parameters:
+        - name: reservoirId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Forecast data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForecastResult"
+
+  /heatmap:
+    get:
+      operationId: getHeatmap
+      tags: [heatmap]
+      summary: Get regional water stress heatmap data
+      responses:
+        "200":
+          description: Heatmap regions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HeatmapRegion"
+
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags: [alerts]
+      summary: List active water stress alerts
+      parameters:
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high, critical]
+        - name: resolved
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /alerts/{id}/resolve:
+    patch:
+      operationId: resolveAlert
+      tags: [alerts]
+      summary: Mark an alert as resolved
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated alert
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /predictions:
+    post:
+      operationId: runPrediction
+      tags: [predictions]
+      summary: Run water stress prediction engine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictionInput"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionResult"
+
+  /predictions/history:
+    get:
+      operationId: getPredictionHistory
+      tags: [predictions]
+      summary: Get recent prediction history
+      responses:
+        "200":
+          description: List of past predictions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PredictionRecord"
+
+  /recommendations:
+    get:
+      operationId: getRecommendations
+      tags: [recommendations]
+      summary: Get AI recommendations by stakeholder type
+      parameters:
+        - name: stakeholder
+          in: query
+          schema:
+            type: string
+            enum: [government, farmers, industry, citizens]
+        - name: riskLevel
+          in: query
+          schema:
+            type: string
+            enum: [safe, watch, moderate, high, critical]
+      responses:
+        "200":
+          description: Recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recommendation"
+
+  /simulate:
+    post:
+      operationId: runSimulation
+      tags: [simulator]
+      summary: Run digital twin simulation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulationInput"
+      responses:
+        "200":
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationResult"
+
+  /weather:
+    get:
+      operationId: getWeatherTrends
+      tags: [dashboard]
+      summary: Get rainfall and temperature trends
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 30
+      responses:
+        "200":
+          description: Weather trend data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherTrends"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    DashboardSummary:
+      type: object
+      required:
+        - waterStressScore
+        - riskCategory
+        - avgReservoirLevel
+        - avgGroundwaterLevel
+        - totalConsumption
+        - rainfallLast30Days
+        - alertCount
+        - criticalAlertCount
+        - trend
+        - stressHistory
+      properties:
+        waterStressScore:
+          type: number
+        riskCategory:
+          type: string
+          enum: [safe, watch, moderate, high, critical]
+        avgReservoirLevel:
+          type: number
+        avgGroundwaterLevel:
+          type: number
+        totalConsumption:
+          type: number
+        rainfallLast30Days:
+          type: number
+        alertCount:
+          type: integer
+        criticalAlertCount:
+          type: integer
+        trend:
+          type: string
+          enum: [improving, stable, worsening]
+        stressHistory:
+          type: array
+          items:
+            $ref: "#/components/schemas/StressDataPoint"
+
+    StressDataPoint:
+      type: object
+      required: [date, score]
+      properties:
+        date:
+          type: string
+        score:
+          type: number
+        riskCategory:
+          type: string
+
+    Reservoir:
+      type: object
+      required: [id, name, region, currentLevel, capacity, percentFull, status, lastUpdated]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        region:
+          type: string
+        currentLevel:
+          type: number
+        capacity:
+          type: number
+        percentFull:
+          type: number
+        status:
+          type: string
+          enum: [safe, watch, moderate, high, critical]
+        lastUpdated:
+          type: string
+        lat:
+          type: ["number", "null"]
+        lng:
+          type: ["number", "null"]
+
+    ReservoirDetail:
+      type: object
+      required: [id, name, region, currentLevel, capacity, percentFull, status, lastUpdated, history]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        region:
+          type: string
+        currentLevel:
+          type: number
+        capacity:
+          type: number
+        percentFull:
+          type: number
+        status:
+          type: string
+        lastUpdated:
+          type: string
+        lat:
+          type: ["number", "null"]
+        lng:
+          type: ["number", "null"]
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReservoirDataPoint"
+
+    ReservoirDataPoint:
+      type: object
+      required: [date, level, percentFull]
+      properties:
+        date:
+          type: string
+        level:
+          type: number
+        percentFull:
+          type: number
+
+    ForecastResult:
+      type: object
+      required: [reservoirId, reservoirName, currentLevel, day30, day60, day90, timeline]
+      properties:
+        reservoirId:
+          type: ["integer", "null"]
+        reservoirName:
+          type: string
+        currentLevel:
+          type: number
+        day30:
+          $ref: "#/components/schemas/ForecastPoint"
+        day60:
+          $ref: "#/components/schemas/ForecastPoint"
+        day90:
+          $ref: "#/components/schemas/ForecastPoint"
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/ForecastTimelinePoint"
+
+    ForecastPoint:
+      type: object
+      required: [level, percentFull, riskCategory, confidence]
+      properties:
+        level:
+          type: number
+        percentFull:
+          type: number
+        riskCategory:
+          type: string
+        confidence:
+          type: number
+
+    ForecastTimelinePoint:
+      type: object
+      required: [date, predicted, lower, upper]
+      properties:
+        date:
+          type: string
+        predicted:
+          type: number
+        lower:
+          type: number
+        upper:
+          type: number
+
+    HeatmapRegion:
+      type: object
+      required: [id, name, stressScore, riskCategory, reservoirCount, population, lat, lng]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        stressScore:
+          type: number
+        riskCategory:
+          type: string
+          enum: [safe, watch, moderate, high, critical]
+        reservoirCount:
+          type: integer
+        population:
+          type: integer
+        lat:
+          type: number
+        lng:
+          type: number
+        rainfallAnomaly:
+          type: ["number", "null"]
+        groundwaterDepth:
+          type: ["number", "null"]
+
+    Alert:
+      type: object
+      required: [id, title, severity, region, message, createdAt, resolved]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        region:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+        resolvedAt:
+          type: ["string", "null"]
+        resolved:
+          type: boolean
+        reservoirId:
+          type: ["integer", "null"]
+
+    PredictionInput:
+      type: object
+      required:
+        - rainfall
+        - temperature
+        - reservoirLevel
+        - groundwaterLevel
+        - population
+        - waterConsumption
+      properties:
+        rainfall:
+          type: number
+          description: Monthly rainfall in mm
+        temperature:
+          type: number
+          description: Average temperature in Celsius
+        reservoirLevel:
+          type: number
+          description: Current reservoir level as percentage (0-100)
+        groundwaterLevel:
+          type: number
+          description: Groundwater level in meters below surface
+        population:
+          type: integer
+          description: Population in the region
+        waterConsumption:
+          type: number
+          description: Daily water consumption in megalitres
+        region:
+          type: ["string", "null"]
+
+    PredictionResult:
+      type: object
+      required: [stressScore, riskCategory, confidence, factors, recommendation]
+      properties:
+        stressScore:
+          type: number
+          description: Water stress score 0-100
+        riskCategory:
+          type: string
+          enum: [safe, watch, moderate, high, critical]
+        confidence:
+          type: number
+        factors:
+          type: array
+          items:
+            $ref: "#/components/schemas/StressFactor"
+        recommendation:
+          type: string
+        savedId:
+          type: ["integer", "null"]
+
+    StressFactor:
+      type: object
+      required: [name, impact, value]
+      properties:
+        name:
+          type: string
+        impact:
+          type: number
+        value:
+          type: number
+
+    PredictionRecord:
+      type: object
+      required: [id, stressScore, riskCategory, createdAt, region]
+      properties:
+        id:
+          type: integer
+        stressScore:
+          type: number
+        riskCategory:
+          type: string
+        createdAt:
+          type: string
+        region:
+          type: ["string", "null"]
+        rainfall:
+          type: ["number", "null"]
+        temperature:
+          type: ["number", "null"]
+        reservoirLevel:
+          type: ["number", "null"]
+
+    Recommendation:
+      type: object
+      required: [id, stakeholder, riskLevel, title, description, priority, actions]
+      properties:
+        id:
+          type: integer
+        stakeholder:
+          type: string
+          enum: [government, farmers, industry, citizens]
+        riskLevel:
+          type: string
+          enum: [safe, watch, moderate, high, critical]
+        title:
+          type: string
+        description:
+          type: string
+        priority:
+          type: string
+          enum: [low, medium, high, urgent]
+        actions:
+          type: array
+          items:
+            type: string
+
+    SimulationInput:
+      type: object
+      required: [baselineReservoirId]
+      properties:
+        baselineReservoirId:
+          type: integer
+        rainfallChange:
+          type: number
+          description: Percent change in rainfall (-100 to +100)
+          default: 0
+        populationChange:
+          type: number
+          description: Percent change in population (-100 to +100)
+          default: 0
+        reservoirCapacityChange:
+          type: number
+          description: Percent change in reservoir capacity (-100 to +100)
+          default: 0
+        conservationEffort:
+          type: number
+          description: Water conservation reduction factor (0 to 50%)
+          default: 0
+        industryReduction:
+          type: number
+          description: Industrial water use reduction (0 to 100%)
+          default: 0
+
+    SimulationResult:
+      type: object
+      required:
+        - baselineScore
+        - simulatedScore
+        - baselineCategory
+        - simulatedCategory
+        - delta
+        - timelineComparison
+        - impacts
+        - recommendation
+      properties:
+        baselineScore:
+          type: number
+        simulatedScore:
+          type: number
+        baselineCategory:
+          type: string
+        simulatedCategory:
+          type: string
+        delta:
+          type: number
+        timelineComparison:
+          type: array
+          items:
+            $ref: "#/components/schemas/SimulationTimelinePoint"
+        impacts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SimulationImpact"
+        recommendation:
+          type: string
+
+    SimulationTimelinePoint:
+      type: object
+      required: [month, baseline, simulated]
+      properties:
+        month:
+          type: string
+        baseline:
+          type: number
+        simulated:
+          type: number
+
+    SimulationImpact:
+      type: object
+      required: [factor, baselineValue, simulatedValue, change, unit]
+      properties:
+        factor:
+          type: string
+        baselineValue:
+          type: number
+        simulatedValue:
+          type: number
+        change:
+          type: number
+        unit:
+          type: string
+
+    WeatherTrends:
+      type: object
+      required: [data, avgRainfall, avgTemperature, rainfallAnomaly]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeatherDataPoint"
+        avgRainfall:
+          type: number
+        avgTemperature:
+          type: number
+        rainfallAnomaly:
+          type: number
+
+    WeatherDataPoint:
+      type: object
+      required: [date, rainfall, temperature, consumption]
+      properties:
+        date:
+          type: string
+        rainfall:
+          type: number
+        temperature:
+          type: number
+        consumption:
+          type: number
