@@ -25,6 +25,12 @@ tags:
     description: AI recommendations
   - name: simulator
     description: Digital twin simulator
+  - name: datasets
+    description: Dataset management
+  - name: models
+    description: ML model registry and training
+  - name: advisor
+    description: AI water advisor
 paths:
   /healthz:
     get:
@@ -272,6 +278,127 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WeatherTrends"
+
+  /datasets:
+    get:
+      operationId: listDatasets
+      tags: [datasets]
+      summary: List all datasets
+      responses:
+        "200":
+          description: List of datasets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dataset"
+    post:
+      operationId: createDataset
+      tags: [datasets]
+      summary: Create/upload a dataset record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DatasetInput"
+      responses:
+        "201":
+          description: Dataset created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetDetail"
+
+  /datasets/{id}:
+    get:
+      operationId: getDatasetDetail
+      tags: [datasets]
+      summary: Get dataset with preview
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dataset detail with preview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetDetail"
+    delete:
+      operationId: deleteDataset
+      tags: [datasets]
+      summary: Delete a dataset
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /models:
+    get:
+      operationId: listModels
+      tags: [models]
+      summary: List all trained models
+      responses:
+        "200":
+          description: List of models
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ModelRecord"
+
+  /models/train:
+    post:
+      operationId: trainModel
+      tags: [models]
+      summary: Trigger model training
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrainModelInput"
+      responses:
+        "200":
+          description: Trained model record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelRecord"
+
+  /advisor/message:
+    post:
+      operationId: sendAdvisorMessage
+      tags: [advisor]
+      summary: Send a message to the AI water advisor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdvisorMessageBody"
+      responses:
+        "200":
+          description: Advisor response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdvisorResponse"
 
 components:
   schemas:
@@ -723,3 +850,191 @@ components:
           type: number
         consumption:
           type: number
+
+    Dataset:
+      type: object
+      required: [id, name, type, status, uploadedAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        rowCount:
+          type: ["integer", "null"]
+        columnCount:
+          type: ["integer", "null"]
+        qualityScore:
+          type: ["number", "null"]
+        status:
+          type: string
+        fileSizeBytes:
+          type: ["integer", "null"]
+        missingValues:
+          type: ["integer", "null"]
+        duplicateRows:
+          type: ["integer", "null"]
+        uploadedAt:
+          type: string
+
+    DatasetInput:
+      type: object
+      required: [name, type]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        rowCount:
+          type: ["integer", "null"]
+        columnCount:
+          type: ["integer", "null"]
+        qualityScore:
+          type: ["number", "null"]
+        fileSizeBytes:
+          type: ["integer", "null"]
+        missingValues:
+          type: ["integer", "null"]
+        duplicateRows:
+          type: ["integer", "null"]
+
+    DatasetDetail:
+      type: object
+      required: [id, name, type, status, uploadedAt, preview]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        rowCount:
+          type: ["integer", "null"]
+        columnCount:
+          type: ["integer", "null"]
+        qualityScore:
+          type: ["number", "null"]
+        status:
+          type: string
+        fileSizeBytes:
+          type: ["integer", "null"]
+        missingValues:
+          type: ["integer", "null"]
+        duplicateRows:
+          type: ["integer", "null"]
+        uploadedAt:
+          type: string
+        preview:
+          type: object
+          required: [columns, rows, stats]
+          properties:
+            columns:
+              type: array
+              items:
+                type: string
+            rows:
+              type: array
+              items:
+                type: array
+                items:
+                  type: string
+            stats:
+              type: array
+              items:
+                $ref: "#/components/schemas/ColumnStat"
+
+    ColumnStat:
+      type: object
+      required: [column, type, missing, unique]
+      properties:
+        column:
+          type: string
+        type:
+          type: string
+        missing:
+          type: integer
+        unique:
+          type: integer
+        min:
+          type: ["number", "null"]
+        max:
+          type: ["number", "null"]
+        mean:
+          type: ["number", "null"]
+
+    DeleteResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+
+    ModelRecord:
+      type: object
+      required: [id, name, modelType, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        modelType:
+          type: string
+        status:
+          type: string
+        accuracy:
+          type: ["number", "null"]
+        rmse:
+          type: ["number", "null"]
+        mae:
+          type: ["number", "null"]
+        trainingDataRows:
+          type: ["integer", "null"]
+        trainedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TrainModelInput:
+      type: object
+      required: [modelType]
+      properties:
+        modelType:
+          type: string
+        datasetId:
+          type: ["integer", "null"]
+
+    AdvisorMessageBody:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatTurn"
+
+    ChatTurn:
+      type: object
+      required: [role, content]
+      properties:
+        role:
+          type: string
+        content:
+          type: string
+
+    AdvisorResponse:
+      type: object
+      required: [message, sources, relatedTopics]
+      properties:
+        message:
+          type: string
+        sources:
+          type: array
+          items:
+            type: string
+        relatedTopics:
+          type: array
+          items:
+            type: string

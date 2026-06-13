@@ -4,3 +4,6 @@ export * from "./weatherData";
 export * from "./reservoirHistory";
 export * from "./predictions";
 export * from "./alerts";
+export * from "./datasets";
+export * from "./modelRegistry";
+export * from "./chatMessages";

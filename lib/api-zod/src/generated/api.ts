@@ -304,3 +304,142 @@ export const GetWeatherTrendsResponse = zod.object({
 })
 
 
+/**
+ * @summary List all datasets
+ */
+export const ListDatasetsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "type": zod.string(),
+  "rowCount": zod.number().nullish(),
+  "columnCount": zod.number().nullish(),
+  "qualityScore": zod.number().nullish(),
+  "status": zod.string(),
+  "fileSizeBytes": zod.number().nullish(),
+  "missingValues": zod.number().nullish(),
+  "duplicateRows": zod.number().nullish(),
+  "uploadedAt": zod.string()
+})
+export const ListDatasetsResponse = zod.array(ListDatasetsResponseItem)
+
+
+/**
+ * @summary Create/upload a dataset record
+ */
+export const CreateDatasetBody = zod.object({
+  "name": zod.string(),
+  "type": zod.string(),
+  "rowCount": zod.number().nullish(),
+  "columnCount": zod.number().nullish(),
+  "qualityScore": zod.number().nullish(),
+  "fileSizeBytes": zod.number().nullish(),
+  "missingValues": zod.number().nullish(),
+  "duplicateRows": zod.number().nullish()
+})
+
+
+/**
+ * @summary Get dataset with preview
+ */
+export const GetDatasetDetailParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetDatasetDetailResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "type": zod.string(),
+  "rowCount": zod.number().nullish(),
+  "columnCount": zod.number().nullish(),
+  "qualityScore": zod.number().nullish(),
+  "status": zod.string(),
+  "fileSizeBytes": zod.number().nullish(),
+  "missingValues": zod.number().nullish(),
+  "duplicateRows": zod.number().nullish(),
+  "uploadedAt": zod.string(),
+  "preview": zod.object({
+  "columns": zod.array(zod.string()),
+  "rows": zod.array(zod.array(zod.string())),
+  "stats": zod.array(zod.object({
+  "column": zod.string(),
+  "type": zod.string(),
+  "missing": zod.number(),
+  "unique": zod.number(),
+  "min": zod.number().nullish(),
+  "max": zod.number().nullish(),
+  "mean": zod.number().nullish()
+}))
+})
+})
+
+
+/**
+ * @summary Delete a dataset
+ */
+export const DeleteDatasetParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteDatasetResponse = zod.object({
+  "success": zod.boolean()
+})
+
+
+/**
+ * @summary List all trained models
+ */
+export const ListModelsResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "modelType": zod.string(),
+  "status": zod.string(),
+  "accuracy": zod.number().nullish(),
+  "rmse": zod.number().nullish(),
+  "mae": zod.number().nullish(),
+  "trainingDataRows": zod.number().nullish(),
+  "trainedAt": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+export const ListModelsResponse = zod.array(ListModelsResponseItem)
+
+
+/**
+ * @summary Trigger model training
+ */
+export const TrainModelBody = zod.object({
+  "modelType": zod.string(),
+  "datasetId": zod.number().nullish()
+})
+
+export const TrainModelResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "modelType": zod.string(),
+  "status": zod.string(),
+  "accuracy": zod.number().nullish(),
+  "rmse": zod.number().nullish(),
+  "mae": zod.number().nullish(),
+  "trainingDataRows": zod.number().nullish(),
+  "trainedAt": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Send a message to the AI water advisor
+ */
+export const SendAdvisorMessageBody = zod.object({
+  "message": zod.string(),
+  "history": zod.array(zod.object({
+  "role": zod.string(),
+  "content": zod.string()
+})).optional()
+})
+
+export const SendAdvisorMessageResponse = zod.object({
+  "message": zod.string(),
+  "sources": zod.array(zod.string()),
+  "relatedTopics": zod.array(zod.string())
+})
+
+

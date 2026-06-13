@@ -6,11 +6,20 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './advisorMessageBody';
+export * from './advisorResponse';
 export * from './alert';
 export * from './alertSeverity';
+export * from './chatTurn';
+export * from './columnStat';
 export * from './dashboardSummary';
 export * from './dashboardSummaryRiskCategory';
 export * from './dashboardSummaryTrend';
+export * from './dataset';
+export * from './datasetDetail';
+export * from './datasetDetailPreview';
+export * from './datasetInput';
+export * from './deleteResponse';
 export * from './errorResponse';
 export * from './forecastPoint';
 export * from './forecastResult';
@@ -25,6 +34,7 @@ export * from './heatmapRegion';
 export * from './heatmapRegionRiskCategory';
 export * from './listAlertsParams';
 export * from './listAlertsSeverity';
+export * from './modelRecord';
 export * from './predictionInput';
 export * from './predictionRecord';
 export * from './predictionResult';
@@ -43,5 +53,6 @@ export * from './simulationResult';
 export * from './simulationTimelinePoint';
 export * from './stressDataPoint';
 export * from './stressFactor';
+export * from './trainModelInput';
 export * from './weatherDataPoint';
 export * from './weatherTrends';

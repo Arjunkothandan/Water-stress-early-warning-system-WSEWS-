@@ -20,8 +20,14 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AdvisorMessageBody,
+  AdvisorResponse,
   Alert,
   DashboardSummary,
+  Dataset,
+  DatasetDetail,
+  DatasetInput,
+  DeleteResponse,
   ErrorResponse,
   ForecastResult,
   GetForecastParams,
@@ -30,6 +36,7 @@ import type {
   HealthStatus,
   HeatmapRegion,
   ListAlertsParams,
+  ModelRecord,
   PredictionInput,
   PredictionRecord,
   PredictionResult,
@@ -38,6 +45,7 @@ import type {
   ReservoirDetail,
   SimulationInput,
   SimulationResult,
+  TrainModelInput,
   WeatherTrends
 } from './api.schemas';
 
@@ -1062,4 +1070,518 @@ export function useGetWeatherTrends<TData = Awaited<ReturnType<typeof getWeather
 
 
 
+
+export const getListDatasetsUrl = () => {
+
+
+
+
+  return `/api/datasets`
+}
+
+/**
+ * @summary List all datasets
+ */
+export const listDatasets = async ( options?: RequestInit): Promise<Dataset[]> => {
+
+  return customFetch<Dataset[]>(getListDatasetsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListDatasetsQueryKey = () => {
+    return [
+    `/api/datasets`
+    ] as const;
+    }
+
+
+export const getListDatasetsQueryOptions = <TData = Awaited<ReturnType<typeof listDatasets>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listDatasets>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListDatasetsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listDatasets>>> = ({ signal }) => listDatasets({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listDatasets>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListDatasetsQueryResult = NonNullable<Awaited<ReturnType<typeof listDatasets>>>
+export type ListDatasetsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all datasets
+ */
+
+export function useListDatasets<TData = Awaited<ReturnType<typeof listDatasets>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listDatasets>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListDatasetsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateDatasetUrl = () => {
+
+
+
+
+  return `/api/datasets`
+}
+
+/**
+ * @summary Create/upload a dataset record
+ */
+export const createDataset = async (datasetInput: DatasetInput, options?: RequestInit): Promise<DatasetDetail> => {
+
+  return customFetch<DatasetDetail>(getCreateDatasetUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      datasetInput,)
+  }
+);}
+
+
+
+
+export const getCreateDatasetMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDataset>>, TError,{data: BodyType<DatasetInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createDataset>>, TError,{data: BodyType<DatasetInput>}, TContext> => {
+
+const mutationKey = ['createDataset'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createDataset>>, {data: BodyType<DatasetInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createDataset(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateDatasetMutationResult = NonNullable<Awaited<ReturnType<typeof createDataset>>>
+    export type CreateDatasetMutationBody = BodyType<DatasetInput>
+    export type CreateDatasetMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create/upload a dataset record
+ */
+export const useCreateDataset = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createDataset>>, TError,{data: BodyType<DatasetInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createDataset>>,
+        TError,
+        {data: BodyType<DatasetInput>},
+        TContext
+      > => {
+      return useMutation(getCreateDatasetMutationOptions(options));
+    }
+
+export const getGetDatasetDetailUrl = (id: number,) => {
+
+
+
+
+  return `/api/datasets/${id}`
+}
+
+/**
+ * @summary Get dataset with preview
+ */
+export const getDatasetDetail = async (id: number, options?: RequestInit): Promise<DatasetDetail> => {
+
+  return customFetch<DatasetDetail>(getGetDatasetDetailUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDatasetDetailQueryKey = (id: number,) => {
+    return [
+    `/api/datasets/${id}`
+    ] as const;
+    }
+
+
+export const getGetDatasetDetailQueryOptions = <TData = Awaited<ReturnType<typeof getDatasetDetail>>, TError = ErrorType<unknown>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatasetDetail>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDatasetDetailQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDatasetDetail>>> = ({ signal }) => getDatasetDetail(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDatasetDetail>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetDatasetDetailQueryResult = NonNullable<Awaited<ReturnType<typeof getDatasetDetail>>>
+export type GetDatasetDetailQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get dataset with preview
+ */
+
+export function useGetDatasetDetail<TData = Awaited<ReturnType<typeof getDatasetDetail>>, TError = ErrorType<unknown>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatasetDetail>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetDatasetDetailQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getDeleteDatasetUrl = (id: number,) => {
+
+
+
+
+  return `/api/datasets/${id}`
+}
+
+/**
+ * @summary Delete a dataset
+ */
+export const deleteDataset = async (id: number, options?: RequestInit): Promise<DeleteResponse> => {
+
+  return customFetch<DeleteResponse>(getDeleteDatasetUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteDatasetMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteDataset>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteDataset>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteDataset'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteDataset>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteDataset(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteDatasetMutationResult = NonNullable<Awaited<ReturnType<typeof deleteDataset>>>
+
+    export type DeleteDatasetMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a dataset
+ */
+export const useDeleteDataset = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteDataset>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteDataset>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteDatasetMutationOptions(options));
+    }
+
+export const getListModelsUrl = () => {
+
+
+
+
+  return `/api/models`
+}
+
+/**
+ * @summary List all trained models
+ */
+export const listModels = async ( options?: RequestInit): Promise<ModelRecord[]> => {
+
+  return customFetch<ModelRecord[]>(getListModelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListModelsQueryKey = () => {
+    return [
+    `/api/models`
+    ] as const;
+    }
+
+
+export const getListModelsQueryOptions = <TData = Awaited<ReturnType<typeof listModels>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listModels>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListModelsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listModels>>> = ({ signal }) => listModels({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listModels>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListModelsQueryResult = NonNullable<Awaited<ReturnType<typeof listModels>>>
+export type ListModelsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all trained models
+ */
+
+export function useListModels<TData = Awaited<ReturnType<typeof listModels>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listModels>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListModelsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getTrainModelUrl = () => {
+
+
+
+
+  return `/api/models/train`
+}
+
+/**
+ * @summary Trigger model training
+ */
+export const trainModel = async (trainModelInput: TrainModelInput, options?: RequestInit): Promise<ModelRecord> => {
+
+  return customFetch<ModelRecord>(getTrainModelUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      trainModelInput,)
+  }
+);}
+
+
+
+
+export const getTrainModelMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trainModel>>, TError,{data: BodyType<TrainModelInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof trainModel>>, TError,{data: BodyType<TrainModelInput>}, TContext> => {
+
+const mutationKey = ['trainModel'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof trainModel>>, {data: BodyType<TrainModelInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  trainModel(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TrainModelMutationResult = NonNullable<Awaited<ReturnType<typeof trainModel>>>
+    export type TrainModelMutationBody = BodyType<TrainModelInput>
+    export type TrainModelMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Trigger model training
+ */
+export const useTrainModel = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof trainModel>>, TError,{data: BodyType<TrainModelInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof trainModel>>,
+        TError,
+        {data: BodyType<TrainModelInput>},
+        TContext
+      > => {
+      return useMutation(getTrainModelMutationOptions(options));
+    }
+
+export const getSendAdvisorMessageUrl = () => {
+
+
+
+
+  return `/api/advisor/message`
+}
+
+/**
+ * @summary Send a message to the AI water advisor
+ */
+export const sendAdvisorMessage = async (advisorMessageBody: AdvisorMessageBody, options?: RequestInit): Promise<AdvisorResponse> => {
+
+  return customFetch<AdvisorResponse>(getSendAdvisorMessageUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      advisorMessageBody,)
+  }
+);}
+
+
+
+
+export const getSendAdvisorMessageMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendAdvisorMessage>>, TError,{data: BodyType<AdvisorMessageBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendAdvisorMessage>>, TError,{data: BodyType<AdvisorMessageBody>}, TContext> => {
+
+const mutationKey = ['sendAdvisorMessage'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendAdvisorMessage>>, {data: BodyType<AdvisorMessageBody>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  sendAdvisorMessage(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendAdvisorMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendAdvisorMessage>>>
+    export type SendAdvisorMessageMutationBody = BodyType<AdvisorMessageBody>
+    export type SendAdvisorMessageMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Send a message to the AI water advisor
+ */
+export const useSendAdvisorMessage = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendAdvisorMessage>>, TError,{data: BodyType<AdvisorMessageBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendAdvisorMessage>>,
+        TError,
+        {data: BodyType<AdvisorMessageBody>},
+        TContext
+      > => {
+      return useMutation(getSendAdvisorMessageMutationOptions(options));
+    }
 

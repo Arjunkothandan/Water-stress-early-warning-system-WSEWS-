@@ -329,6 +329,127 @@ export interface WeatherTrends {
   rainfallAnomaly: number;
 }
 
+export interface Dataset {
+  id: number;
+  name: string;
+  type: string;
+  /** @nullable */
+  rowCount?: number | null;
+  /** @nullable */
+  columnCount?: number | null;
+  /** @nullable */
+  qualityScore?: number | null;
+  status: string;
+  /** @nullable */
+  fileSizeBytes?: number | null;
+  /** @nullable */
+  missingValues?: number | null;
+  /** @nullable */
+  duplicateRows?: number | null;
+  uploadedAt: string;
+}
+
+export interface DatasetInput {
+  name: string;
+  type: string;
+  /** @nullable */
+  rowCount?: number | null;
+  /** @nullable */
+  columnCount?: number | null;
+  /** @nullable */
+  qualityScore?: number | null;
+  /** @nullable */
+  fileSizeBytes?: number | null;
+  /** @nullable */
+  missingValues?: number | null;
+  /** @nullable */
+  duplicateRows?: number | null;
+}
+
+export interface ColumnStat {
+  column: string;
+  type: string;
+  missing: number;
+  unique: number;
+  /** @nullable */
+  min?: number | null;
+  /** @nullable */
+  max?: number | null;
+  /** @nullable */
+  mean?: number | null;
+}
+
+export type DatasetDetailPreview = {
+  columns: string[];
+  rows: string[][];
+  stats: ColumnStat[];
+};
+
+export interface DatasetDetail {
+  id: number;
+  name: string;
+  type: string;
+  /** @nullable */
+  rowCount?: number | null;
+  /** @nullable */
+  columnCount?: number | null;
+  /** @nullable */
+  qualityScore?: number | null;
+  status: string;
+  /** @nullable */
+  fileSizeBytes?: number | null;
+  /** @nullable */
+  missingValues?: number | null;
+  /** @nullable */
+  duplicateRows?: number | null;
+  uploadedAt: string;
+  preview: DatasetDetailPreview;
+}
+
+export interface DeleteResponse {
+  success: boolean;
+}
+
+export interface ModelRecord {
+  id: number;
+  name: string;
+  modelType: string;
+  status: string;
+  /** @nullable */
+  accuracy?: number | null;
+  /** @nullable */
+  rmse?: number | null;
+  /** @nullable */
+  mae?: number | null;
+  /** @nullable */
+  trainingDataRows?: number | null;
+  /** @nullable */
+  trainedAt?: string | null;
+  createdAt: string;
+}
+
+export interface TrainModelInput {
+  modelType: string;
+  /** @nullable */
+  datasetId?: number | null;
+}
+
+export interface ChatTurn {
+  role: string;
+  content: string;
+}
+
+export interface AdvisorMessageBody {
+  message: string;
+  history?: ChatTurn[];
+}
+
+export interface AdvisorResponse {
+  message: string;
+  sources: string[];
+  relatedTopics: string[];
+}
+
 export type GetForecastParams = {
 reservoirId?: number;
 };
